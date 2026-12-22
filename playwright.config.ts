@@ -12,7 +12,7 @@ export default defineConfig({
 	reporter: process.env.CI ? "github" : "list",
 	use: { baseURL: `http://127.0.0.1:${port}`, trace: "retain-on-failure" },
 	webServer: {
-		command: `pnpm run build && pnpm exec vite preview --host 127.0.0.1 --port ${port} --strictPort`,
+		command: `bun run build && bun run vite preview --host 127.0.0.1 --port ${port} --strictPort`,
 		url: `http://127.0.0.1:${port}/`,
 		reuseExistingServer: false,
 		timeout: 180_000,

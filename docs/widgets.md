@@ -11,7 +11,7 @@ widgets fit into the rest of the pipeline is in
    letter, and is the name a note uses.
 
    ```sh
-   pnpm run new:widget demo-counter
+   bun run new:widget demo-counter
    ```
 
    This creates a directory with a working example and prints the Typst line
@@ -26,7 +26,7 @@ widgets fit into the rest of the pipeline is in
    Nothing else needs editing: a directory under `src/lib/widgets` that holds
    a `definition.ts` is a widget.
 
-2. Run `pnpm run dev` and open
+2. Run `bun run dev` and open
    [`/dev/widgets#demo-counter`](http://localhost:5173/dev/widgets#demo-counter).
    The widget is mounted there at the width of a note, and reloads as you edit.
 
@@ -51,7 +51,7 @@ widgets fit into the rest of the pipeline is in
    #widget("demo-counter", start: 5)[The counter needs JavaScript.]
    ```
 
-8. Run `pnpm run check && pnpm run lint && pnpm run test && pnpm run build`.
+8. Run `bun run check && bun run lint && bun run test && bun run build`.
 
 To rename a widget, rename its directory and its component together. To delete
 one, delete its directory.
@@ -228,8 +228,8 @@ to it, so the built site has no such page.
 
 ## Validation errors
 
-Every `#widget` call is checked when its note is compiled. `pnpm run build`
-fails on a problem, and `pnpm run dev` shows it on the page in place of the
+Every `#widget` call is checked when its note is compiled. `bun run build`
+fails on a problem, and `bun run dev` shows it on the page in place of the
 note. Each line names the file (by its full path, shortened here), the widget
 and the prop:
 

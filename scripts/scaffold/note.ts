@@ -98,9 +98,9 @@ Refer to it as @def-example.
 
 export function noteNextSteps(request: NoteRequest, placement: NotePlacement): string {
 	const path = notePath(request);
-	const address = `Read it with pnpm run dev at:\n  http://localhost:5173/${request.course}/${request.slug}`;
+	const address = `Read it with bun run dev at:\n  http://localhost:5173/${request.course}/${request.slug}`;
 	if ("order" in placement) {
-		return `Created ${path} as a draft with order ${placement.order}: pnpm run dev serves it, and the published site leaves it out.
+		return `Created ${path} as a draft with order ${placement.order}: bun run dev serves it, and the published site leaves it out.
 
 ${address}
 
@@ -109,7 +109,7 @@ The course has no outline, so its previous and next links follow order.
 
 To publish it, write its summary and remove draft: true from its header.`;
 	}
-	return `Created ${path} as a draft: pnpm run dev serves it, and the published site leaves it out.
+	return `Created ${path} as a draft: bun run dev serves it, and the published site leaves it out.
 
 ${address}
 

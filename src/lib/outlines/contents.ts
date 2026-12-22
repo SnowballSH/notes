@@ -80,7 +80,7 @@ export function outlineProblems(
 			return `${notePath({ course, slug: note })} is titled "${found.title}", but section ${number} of ${file} is titled "${title}"; give them the same title, since the note shows one and the links to it show the other`;
 		}
 		if (found) return [];
-		return `${file}: section ${number} "${title}" names the note "${note}", but ${notePath({ course, slug: note })} does not exist; create it with pnpm run new:note ${course} ${note} <title>, or remove note: "${note}" from the section`;
+		return `${file}: section ${number} "${title}" names the note "${note}", but ${notePath({ course, slug: note })} does not exist; create it with bun run new:note ${course} ${note} <title>, or remove note: "${note}" from the section`;
 	});
 
 	const fromNotes = notes
