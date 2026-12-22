@@ -6,7 +6,7 @@
   draft: true,
 )
 
-This page is a draft, so it is served by `pnpm run dev` and left out of the published site. Open `notes/guide/elements.typ` beside it to see the source of each element. `docs/writing-notes.md` explains the workflow.
+This page is a draft, so it is served by `bun run dev` and left out of the published site. Open `notes/guide/elements.typ` beside it to see the source of each element. `docs/writing-notes.md` explains the workflow.
 
 = Text
 

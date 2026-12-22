@@ -9,7 +9,7 @@ await runCommand(async () => {
 			? `a widget has one name: did you mean ${[name, ...extra].join("-")}?`
 			: widgetNameProblem(name);
 	if (name === undefined || problem !== undefined) {
-		throw new UsageError(`${problem}\nUsage: pnpm run new:widget <name>`);
+		throw new UsageError(`${problem}\nUsage: bun run new:widget <name>`);
 	}
 	const { directory, files, usage } = widgetScaffold(name);
 	await mkdir(directory).catch((cause: unknown) => {
@@ -22,6 +22,6 @@ await runCommand(async () => {
 	console.log(`
 Put it in a note with:
   ${usage}
-Try it with pnpm run dev at:
+Try it with bun run dev at:
   http://localhost:5173/dev/widgets#${name}`);
 });

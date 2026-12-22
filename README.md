@@ -12,32 +12,32 @@ a sitemap.
 
 ## Requirements
 
-- Node.js 26 or later
-- pnpm, at the version pinned by `packageManager` in `package.json`
+- [Bun](https://bun.com), at the version pinned by `packageManager` in
+  `package.json`
 - The `typst` CLI on `PATH`, at the version pinned in
   `src/lib/server/typst/cli.ts`
 
 ## Getting started
 
 ```bash
-pnpm install
-pnpm run dev
+bun install
+bun run dev
 ```
 
 The dev server runs on <http://localhost:5173> and also serves draft notes and
 the widget gallery at `/dev/widgets`.
 
-| Command                                        | What                                              |
-| ---------------------------------------------- | ------------------------------------------------- |
-| `pnpm run dev`                                 | Dev server                                        |
-| `pnpm run build`                               | Static production build to `build/`               |
-| `pnpm run check`                               | Typecheck the Svelte and TypeScript sources       |
-| `pnpm run lint`                                | Check formatting and lint with Biome              |
-| `pnpm run format`                              | Format and apply safe lint fixes                  |
-| `pnpm run test`                                | Unit tests with Vitest                            |
-| `pnpm run test:e2e`                            | Build, then test the site in Chromium and Firefox |
-| `pnpm run new:note <course> <slug> <title...>` | Create a draft note from a template               |
-| `pnpm run new:widget <name>`                   | Create a widget in `src/lib/widgets/<name>/`      |
+| Command                                       | What                                              |
+| --------------------------------------------- | ------------------------------------------------- |
+| `bun run dev`                                 | Dev server                                        |
+| `bun run build`                               | Static production build to `build/`               |
+| `bun run check`                               | Typecheck the Svelte and TypeScript sources       |
+| `bun run lint`                                | Check formatting and lint with Biome              |
+| `bun run format`                              | Format and apply safe lint fixes                  |
+| `bun run test`                                | Unit tests with Vitest                            |
+| `bun run test:e2e`                            | Build, then test the site in Chromium and Firefox |
+| `bun run new:note <course> <slug> <title...>` | Create a draft note from a template               |
+| `bun run new:widget <name>`                   | Create a widget in `src/lib/widgets/<name>/`      |
 
 ## Layout
 

@@ -25,7 +25,7 @@ the page. Names are lowercase words joined by hyphens. A note whose header says
 | `noteref(note, <label>)[words]`                                                  | A link to a labelled card of another note, written as the card's name ("Theorem 2") unless words are given. `note` is a slug of the same course, or `course/slug`. The compile step resolves it against the other note and fails if the note or the label is missing, or if a published note points into a draft. |
 | `widget(name, ..props)[fallback]`                                                | An interactive component from `src/lib/widgets`. Props must be named; the fallback body is optional. See [`widgets.md`](widgets.md).                                                                                                                                                                              |
 
-`pnpm run new:note <course> <slug> <title...>` creates the file from a
+`bun run new:note <course> <slug> <title...>` creates the file from a
 template and prints what is left to do. The note always starts as a draft; in
 a directory without an outline it also gets the next free `order`. The command
 refuses to overwrite a note, and refuses a course that has neither an outline
@@ -48,7 +48,7 @@ nor a directory unless `--new-course` is given.
 4. `src/lib/styles/notes.css` styles the compiled markup. Math is native
    MathML set in STIX Two Math, so pages need no math JavaScript.
 
-`pnpm run dev` reloads the page when a file under `notes/` is saved, added or
+`bun run dev` reloads the page when a file under `notes/` is saved, added or
 removed. While developing,
 a Typst error is shown on the page in place of the note, and a Typst warning
 is shown in a notice above it.
@@ -183,7 +183,7 @@ click or with Enter, since a detailed figure in a gallery is too small to read.
 other collapsible blocks the reader opened on each page, and reopens them when
 the reader comes back or the page reloads; after a reload it also puts the
 scroll position back, which the reopened proofs would otherwise shift. That
-covers the reload `pnpm run dev` does on every save. An open block taller than
+covers the reload `bun run dev` does on every save. An open block taller than
 most of the window gets a button at its end to close it, and a button above
 the note opens or closes them all.
 
@@ -400,11 +400,11 @@ Neither reserves a height, because their panels stack in a narrow window.
 
 ## Tests
 
-`pnpm run test` runs the unit tests: each rule of the HTML repair pass, the
+`bun run test` runs the unit tests: each rule of the HTML repair pass, the
 outline logic, search matching, the widget contract and the scaffolds, and
 that every note compiles to HTML and to a PDF without a warning.
 
-`pnpm run test:e2e` builds the site, serves it, and checks it in Chromium and
+`bun run test:e2e` builds the site, serves it, and checks it in Chromium and
 Firefox (`tests/e2e/`). The tests find the site's pages by following its links
 and pick their subjects by structure (the first note with a proof, the first
 reference to a card), so editing a note does not break them: every page loads
@@ -416,7 +416,7 @@ without moving the page; the qubit widgets show the amplitudes the notes
 derive; on a phone the note
 starts on the first screen and every equation and code block fits or scrolls
 on its own.
-It needs the browsers once: `pnpm exec playwright install chromium firefox`.
+It needs the browsers once: `bun run playwright install chromium firefox`.
 CI runs it on every pull request, keeps the traces of a failed run, and does
 not publish the image unless it passes.
 

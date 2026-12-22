@@ -1,17 +1,15 @@
-FROM docker.io/library/node:26.11.1-trixie@sha256:32fa97f3363975684b08bf4e8a68a47c7905175cc20275b50b974bbd02aba731 AS site
+FROM docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS site
 COPY --from=ghcr.io/typst/typst:0.15.1@sha256:032e292249bcd378480cc7c142cfa324b63ef8aadeb88d7e7230320c4c9c422f /bin/typst /usr/local/bin/typst
 WORKDIR /src
-COPY package.json ./
-RUN npm install --global --no-audit --no-fund "$(node -p "require('./package.json').packageManager")"
-RUN chown -R node:node /src
-USER node
-COPY --chown=node:node pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN pnpm install --frozen-lockfile
-COPY --chown=node:node . .
-RUN pnpm run check
-RUN pnpm run lint
-RUN pnpm run test
-RUN pnpm run build
+RUN chown bun:bun /src
+USER bun
+COPY --chown=bun:bun package.json bun.lock bunfig.toml ./
+RUN bun install --frozen-lockfile
+COPY --chown=bun:bun . .
+RUN bun run check
+RUN bun run lint
+RUN bun run test
+RUN bun run build
 
 FROM docker.io/library/caddy:2.11.7@sha256:36c24ad91a7ff7bc4c87fe22bfa8df3c4b18da0773d73fc12ee2c52b98c0bb7e
 ARG SOURCE_COMMIT=unknown

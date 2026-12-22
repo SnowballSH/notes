@@ -7,7 +7,7 @@ interactive widget.
 ## See what you write
 
 ```bash
-pnpm run dev
+bun run dev
 ```
 
 Open the address it prints. A note at `notes/<course>/<slug>.typ` is served at
@@ -33,7 +33,7 @@ it is made.
 1. Create the file:
 
    ```bash
-   pnpm run new:note <course> <slug> The title of the note
+   bun run new:note <course> <slug> The title of the note
    ```
 
    It writes `notes/<course>/<slug>.typ` as a draft and prints the next
@@ -59,7 +59,7 @@ it is made.
 3. Write the note's `summary`, then remove `draft: true` from the header to
    publish.
 
-`pnpm run test` and the build fail, saying which line to add or remove in
+`bun run test` and the build fail, saying which line to add or remove in
 which file, when a published note is in no section of the outline, when a
 section names a note that does not exist, when two sections name the same
 note, when a note and its section have different titles, or when a published
@@ -67,7 +67,7 @@ note still has the summary it was created with.
 
 ## Keep a note unpublished
 
-Add `draft: true` to the header. A draft is served by `pnpm run dev`, marked
+Add `draft: true` to the header. A draft is served by `bun run dev`, marked
 as a draft, and left out of the published site. A section of the outline may
 already name it: while developing, the section links to the note with a
 "Draft" badge, and the published site shows the section as planned. Remove the
@@ -140,7 +140,7 @@ the directory may share.
 ## Before you publish
 
 ```bash
-pnpm run check && pnpm run lint && pnpm run test && pnpm run build
+bun run check && bun run lint && bun run test && bun run build
 ```
 
 The build fails, naming the file (and the line, for what Typst itself reports),

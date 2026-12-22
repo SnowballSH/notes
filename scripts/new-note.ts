@@ -20,7 +20,7 @@ async function courseSources(directory: string): Promise<string[]> {
 	return Promise.all(files.map((file) => readFile(join(directory, file), "utf8")));
 }
 
-const usage = "Usage: pnpm run new:note [--new-course] <course> <slug> <title...>";
+const usage = "Usage: bun run new:note [--new-course] <course> <slug> <title...>";
 
 await runCommand(async () => {
 	const { course, slug, title, startsCourse, unknownOption } = parseNoteArguments(
@@ -46,7 +46,8 @@ await runCommand(async () => {
 	if (!exists && !findCourse(course) && !startsCourse) {
 		const known = (await readdir("notes", { withFileTypes: true }))
 			.filter((entry) => entry.isDirectory() && entry.name !== "lib")
-			.map((entry) => entry.name);
+			.map((entry) => entry.name)
+			.sort();
 		throw new UsageError(unknownCourseProblem(course, known));
 	}
 	await mkdir(directory, { recursive: true });

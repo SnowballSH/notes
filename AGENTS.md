@@ -6,19 +6,19 @@ Hosting is documented in [`README.md`](README.md).
 
 ## Commands
 
-| Command                                        | What                                                                                                                   |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install`                                 | Install dependencies                                                                                                   |
-| `pnpm run dev`                                 | Dev server on :5173                                                                                                    |
-| `pnpm run check`                               | Typecheck the Svelte and TypeScript sources                                                                            |
-| `pnpm run lint`                                | Check formatting and lint with Biome                                                                                   |
-| `pnpm run format`                              | Format and apply safe lint fixes                                                                                       |
-| `pnpm run test`                                | Run the unit tests with Vitest                                                                                         |
-| `pnpm run test:e2e`                            | Build the site and check it in Chromium and Firefox with Playwright                                                    |
-| `pnpm run build`                               | Static production build to `build/`                                                                                    |
-| `pnpm run new:note <course> <slug> <title...>` | Create `notes/<course>/<slug>.typ` as a draft from a template; add `--new-course` for a course that does not exist yet |
-| `pnpm run new:widget <name>`                   | Create a widget in `src/lib/widgets/<name>/`; see [`docs/widgets.md`](docs/widgets.md)                                 |
-| `scripts/smoke-image.sh IMAGE [ENGINE]`        | Smoke-test a built container image                                                                                     |
+| Command                                       | What                                                                                                                   |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `bun install`                                 | Install dependencies                                                                                                   |
+| `bun run dev`                                 | Dev server on :5173                                                                                                    |
+| `bun run check`                               | Typecheck the Svelte and TypeScript sources                                                                            |
+| `bun run lint`                                | Check formatting and lint with Biome                                                                                   |
+| `bun run format`                              | Format and apply safe lint fixes                                                                                       |
+| `bun run test`                                | Run the unit tests with Vitest                                                                                         |
+| `bun run test:e2e`                            | Build the site and check it in Chromium and Firefox with Playwright                                                    |
+| `bun run build`                               | Static production build to `build/`                                                                                    |
+| `bun run new:note <course> <slug> <title...>` | Create `notes/<course>/<slug>.typ` as a draft from a template; add `--new-course` for a course that does not exist yet |
+| `bun run new:widget <name>`                   | Create a widget in `src/lib/widgets/<name>/`; see [`docs/widgets.md`](docs/widgets.md)                                 |
+| `scripts/smoke-image.sh IMAGE [ENGINE]`       | Smoke-test a built container image                                                                                     |
 
 Notes are Typst files under `notes/`, compiled to HTML at build time by the
 `typst` CLI, which must be on `PATH` at the version pinned in
@@ -26,10 +26,13 @@ Notes are Typst files under `notes/`, compiled to HTML at build time by the
 is the guide for writing them, and [`docs/notes-system.md`](docs/notes-system.md)
 describes the pipeline.
 
-pnpm is the only package manager here: `packageManager` in `package.json` pins
-its version for local work, CI and the image. Never add `package-lock.json`.
+Bun is the only package manager and JavaScript runtime here. `packageManager` in
+`package.json` pins its version for local work and CI, and `Containerfile` names
+the same version. `bunfig.toml` makes `bun run` use Bun for tools whose shebang
+asks for Node.js. `bun.lock` is the only lockfile. The unit tests are
+`bun run test` (Vitest), not `bun test`.
 
-Before every commit: `pnpm run check && pnpm run lint && pnpm run test && pnpm run build`.
+Before every commit: `bun run check && bun run lint && bun run test && bun run build`.
 
 ## Code and Technology Guidelines
 

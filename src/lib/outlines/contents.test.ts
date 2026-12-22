@@ -160,7 +160,7 @@ describe("outlineProblems", () => {
 	it("says which note to create or which line to remove when a named note is missing", () => {
 		const withoutProducts = notes.filter((note) => note.slug !== "products");
 		expect(outlineProblems(course, withoutProducts)).toEqual([
-			'src/lib/outlines/sets.ts: section 2.2 "Products" names the note "products", but notes/sets/products.typ does not exist; create it with pnpm run new:note sets products <title>, or remove note: "products" from the section',
+			'src/lib/outlines/sets.ts: section 2.2 "Products" names the note "products", but notes/sets/products.typ does not exist; create it with bun run new:note sets products <title>, or remove note: "products" from the section',
 		]);
 	});
 

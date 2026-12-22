@@ -32,11 +32,13 @@ function sourcePath({ course, slug }: NoteRef): string {
 export async function listNotes(): Promise<NoteRef[]> {
 	const courses = (await readdir(notesRoot, { withFileTypes: true }))
 		.filter((entry) => entry.isDirectory() && entry.name !== libraryDirectory)
-		.map((entry) => entry.name);
+		.map((entry) => entry.name)
+		.sort();
 	const notes = await Promise.all(
 		courses.map(async (course) =>
 			(await readdir(join(notesRoot, course)))
 				.filter((file) => file.endsWith(".typ"))
+				.sort()
 				.map((file) => ({ course, slug: file.slice(0, -".typ".length) })),
 		),
 	);

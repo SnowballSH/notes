@@ -1,4 +1,4 @@
-import { access } from "node:fs/promises";
+import { stat } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import { isName } from "#lib/notes/names.ts";
 import { outlineFile, readingOrder } from "#lib/outlines/contents.ts";
@@ -17,7 +17,7 @@ describe.each(courses)("the $slug course", (course) => {
 	});
 
 	it("keeps its outline in the file that error messages name", async () => {
-		await expect(access(outlineFile(course.slug))).resolves.toBeUndefined();
+		expect((await stat(outlineFile(course.slug))).isFile()).toBe(true);
 	});
 
 	it("is found at the address of its outline", () => {
